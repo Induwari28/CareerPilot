@@ -1,0 +1,11 @@
+{# AI assistance: ChatGPT helped scaffold the preparation checklist. #}
+{% extends 'layout.html' %}
+{% from 'macros.html' import csrf, delete_button %}
+{% block title %}Preparation{% endblock %}
+{% block content %}
+<section class="hero"><div><p class="eyebrow">CAREER READINESS</p><h1>Interview preparation</h1><p class="muted">Break your interview preparation into achievable tasks.</p></div></section>
+<div class="two-column"><section class="panel"><h2>New preparation task</h2><form method="post" class="form-stack">{{ csrf() }}<label>Task<input name="title" maxlength="200" required placeholder="Practice SQL joins"></label><label>Category<select name="category">{% for category in categories %}<option>{{ category }}</option>{% endfor %}</select></label><button class="btn btn-primary" type="submit">+ Add task</button></form></section>
+<section class="panel"><div class="section-heading"><h2>My checklist</h2><span class="muted">{{ completed }} of {{ tasks|length }} complete</span></div><progress class="wide-progress" max="{{ tasks|length or 1 }}" value="{{ completed }}">{{ completed }}</progress>
+    {% for task in tasks %}<div class="task-row"><form method="post" action="{{ url_for('toggle_task', task_id=task.id) }}" class="inline-form">{{ csrf() }}<button type="submit" class="task-toggle {% if task.completed %}done{% endif %}" aria-label="{{ 'Mark incomplete' if task.completed else 'Mark complete' }}: {{ task.title }}" title="{{ 'Mark incomplete' if task.completed else 'Mark complete' }}">{{ '✓' if task.completed else '○' }}</button></form><div class="task-info"><strong {% if task.completed %}class="completed"{% endif %}>{{ task.title }}</strong><small>{{ task.category }}</small></div>{{ delete_button(url_for('delete_task', task_id=task.id), message='Remove this preparation task?') }}</div>{% else %}<p class="muted space-top">No tasks yet. Add one to begin preparing.</p>{% endfor %}
+</section></div>
+{% endblock %}

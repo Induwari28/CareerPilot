@@ -1,0 +1,7 @@
+{# AI assistance: ChatGPT helped scaffold the interview edit form. #}
+{% extends 'layout.html' %}
+{% block title %}Edit interview{% endblock %}
+{% block content %}
+<section class="hero"><div><p class="eyebrow">INTERVIEW PLANNER</p><h1>Edit interview</h1></div></section>
+<section class="panel form-panel"><form method="post" class="form-stack">{% include 'interview_fields.html' %}<div class="card-actions"><button class="btn btn-primary" type="submit">Save changes</button><a class="btn" href="{{ url_for('interviews') }}">Cancel</a></div></form></section>
+{% endblock %}

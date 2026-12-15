@@ -1,0 +1,31 @@
+{# AI assistance: ChatGPT helped scaffold the database-driven dashboard and status bars. #}
+{% extends 'layout.html' %}
+{% from 'macros.html' import status_badge %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="hero"><div><p class="eyebrow">YOUR CAREER WORKSPACE</p><h1>Welcome, {{ g.user.name }}.</h1><p class="muted">See your application pipeline, upcoming commitments and preparation progress.</p></div><a class="btn btn-primary" href="{{ url_for('add_application') }}">+ New application</a></section>
+<div class="stat-grid">
+    {% for label, value, detail, tone in [('Total opportunities',total,'All saved and submitted','indigo'), ('Pending applications',pending,'Applied or under review','amber'), ('Upcoming interviews',upcoming|length,'Scheduled from now','blue'), ('Offers received',counts['Offer'],offer_rate|string + '% of submitted applications','green')] %}
+        <article class="panel stat {{ tone }}"><p>{{ label }}</p><strong>{{ value }}</strong><small>{{ detail }}</small></article>
+    {% endfor %}
+</div>
+<div class="dashboard-grid">
+    <section class="panel"><div class="section-heading"><h2>Application overview</h2><span class="muted">{{ total }} total</span></div>
+        {% for status, count in counts.items() %}<div class="chart-row"><label for="bar-{{ loop.index }}">{{ status }}</label><progress id="bar-{{ loop.index }}" value="{{ count }}" max="{{ total or 1 }}">{{ count }}</progress><strong>{{ count }}</strong></div>{% endfor %}
+        <p class="muted small">Offer rate = offers / submitted applications. Saved opportunities are excluded.</p>
+    </section>
+    <section class="panel"><div class="section-heading"><h2>Preparation progress</h2><a href="{{ url_for('preparation') }}">View checklist</a></div>
+        <div class="large-number">{{ tasks.done }}<span> / {{ tasks.total }}</span></div>
+        <p class="muted">Preparation tasks completed</p><progress class="wide-progress" value="{{ tasks.done }}" max="{{ tasks.total or 1 }}">{{ tasks.done }}</progress>
+        <h3 class="space-top">Upcoming interviews</h3>
+        {% for item in upcoming[:3] %}<div class="list-row"><div><strong>{{ item.company }}</strong><small>{{ item.interview_type }} &middot; {{ item.position }}</small></div><time>{{ item.interview_date|replace('T', ' ') }}</time></div>{% else %}<p class="muted">No interviews scheduled.</p>{% endfor %}
+        <a class="text-link" href="{{ url_for('interviews') }}">Manage interviews &rarr;</a>
+    </section>
+    <section class="panel"><div class="section-heading"><h2>Recent applications</h2><a href="{{ url_for('applications') }}">View all</a></div>
+        {% for item in recent %}<div class="list-row"><div><a class="plain-link" href="{{ url_for('edit_application', application_id=item.id) }}"><strong>{{ item.company }}</strong></a><small>{{ item.position }}</small></div>{{ status_badge(item.status) }}</div>{% else %}<p class="muted">Add your first application to see it here.</p>{% endfor %}
+    </section>
+    <section class="panel"><div class="section-heading"><h2>Upcoming deadlines</h2><span class="muted">Next 14 days</span></div>
+        {% for item in deadlines %}<div class="list-row"><div><a class="plain-link" href="{{ url_for('edit_application', application_id=item.id) }}"><strong>{{ item.company }}</strong></a><small>{{ item.position }}</small></div><time>{{ item.deadline }}</time></div>{% else %}<p class="muted">No saved opportunities with an approaching deadline.</p>{% endfor %}
+    </section>
+</div>
+{% endblock %}

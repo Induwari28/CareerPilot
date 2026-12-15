@@ -1,0 +1,16 @@
+{# AI assistance: ChatGPT helped scaffold this reusable application form. #}
+{% extends 'layout.html' %}
+{% from 'macros.html' import csrf %}
+{% block title %}{{ 'Edit' if editing else 'New' }} application{% endblock %}
+{% block content %}
+<section class="hero"><div><p class="eyebrow">OPPORTUNITY TRACKER</p><h1>{{ 'Edit' if editing else 'New' }} application</h1><p class="muted">Record the details that matter for your next step.</p></div></section>
+<section class="panel form-panel"><form method="post" class="form-stack">
+    {{ csrf() }}
+    <div class="form-grid"><label>Company name<input name="company" maxlength="120" value="{{ application.get('company') or '' }}" required placeholder="Example Software"></label><label>Position<input name="position" maxlength="120" value="{{ application.get('position') or '' }}" required placeholder="Software Engineer Intern"></label></div>
+    <label>Application status<select name="status">{% for status in statuses %}<option {% if application.get('status') == status %}selected{% endif %}>{{ status }}</option>{% endfor %}</select></label>
+    <div class="form-grid"><label>Applied date<input name="applied_date" type="date" value="{{ application.get('applied_date') or '' }}"></label><label>Deadline<input name="deadline" type="date" value="{{ application.get('deadline') or '' }}"></label></div>
+    <label>Job posting URL<input type="url" name="job_url" maxlength="2000" value="{{ application.get('job_url') or '' }}" placeholder="https://example.com/jobs"></label>
+    <label>Notes<textarea name="notes" rows="5" maxlength="4000" placeholder="Requirements, contacts and next steps">{{ application.get('notes') or '' }}</textarea></label>
+    <div class="card-actions"><button type="submit" class="btn btn-primary">{{ 'Save changes' if editing else 'Add application' }}</button><a class="btn" href="{{ url_for('applications') }}">Cancel</a></div>
+</form></section>
+{% endblock %}

@@ -1,0 +1,7 @@
+{# AI assistance: ChatGPT helped scaffold these shared interview form fields. #}
+{% from 'macros.html' import csrf %}
+{{ csrf() }}
+<label>Application<select name="application_id" required><option value="" disabled {% if not data.get('application_id') %}selected{% endif %}>Choose an application</option>{% for choice in choices %}<option value="{{ choice.id }}" {% if choice.id|string == data.get('application_id')|string %}selected{% endif %}>{{ choice.company }} — {{ choice.position }}</option>{% endfor %}</select></label>
+<label>Interview date and time<input name="interview_date" type="datetime-local" value="{{ (data.get('interview_date') or '')|replace(' ', 'T') }}" required><small>Times use the workspace time zone ({{ config.CAREERPILOT_TZ }}).</small></label>
+<label>Interview type<select name="interview_type">{% for type in types %}<option {% if data.get('interview_type') == type %}selected{% endif %}>{{ type }}</option>{% endfor %}</select></label>
+<label>Notes<textarea name="notes" rows="3" maxlength="4000" placeholder="Meeting link, location or preparation notes">{{ data.get('notes') or '' }}</textarea></label>

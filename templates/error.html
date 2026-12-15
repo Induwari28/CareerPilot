@@ -1,0 +1,4 @@
+{# AI assistance: ChatGPT helped scaffold the error page. #}
+{% extends 'layout.html' %}
+{% block title %}{{ error.code }}{% endblock %}
+{% block content %}<section class="panel empty-state"><p class="eyebrow">ERROR {{ error.code }}</p><h1>{{ error.name }}</h1><p class="muted">{{ error.description }}</p><a class="btn btn-primary" href="{{ url_for('index') }}">Return to dashboard</a></section>{% endblock %}

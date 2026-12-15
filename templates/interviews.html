@@ -1,0 +1,11 @@
+{# AI assistance: ChatGPT helped scaffold interview scheduling and listing. #}
+{% extends 'layout.html' %}
+{% from 'macros.html' import delete_button %}
+{% block title %}Interviews{% endblock %}
+{% block content %}
+<section class="hero"><div><p class="eyebrow">INTERVIEW PLANNER</p><h1>My interviews</h1><p class="muted">Keep every interview date and important detail in one place.</p></div></section>
+<div class="two-column"><section class="panel"><h2>Schedule interview</h2>{% if choices %}<form method="post" class="form-stack">{% include 'interview_fields.html' %}<button type="submit" class="btn btn-primary">Schedule interview</button></form>{% else %}<p class="muted">Create an application before scheduling an interview.</p><a class="btn btn-primary" href="{{ url_for('add_application') }}">Add application</a>{% endif %}</section>
+<section class="panel"><div class="section-heading"><h2>Interview schedule</h2><span class="muted">{{ interviews|length }} total</span></div>
+    {% for item in interviews %}<article class="interview-item"><div class="section-heading"><h3>{{ item.company }}</h3><span class="status {{ 'status-interview' if item.interview_date|replace(' ', 'T') >= now else 'status-saved' }}">{{ 'Upcoming' if item.interview_date|replace(' ', 'T') >= now else 'Past' }}</span></div><p class="muted">{{ item.position }} &middot; {{ item.interview_type }}</p><p><strong>{{ item.interview_date|replace('T', ' ') }}</strong></p>{% if item.notes %}<p class="notes">{{ item.notes }}</p>{% endif %}<div class="card-actions"><a class="btn btn-small" href="{{ url_for('edit_interview', interview_id=item.id) }}">Edit</a>{{ delete_button(url_for('delete_interview', interview_id=item.id), message='Remove this interview?') }}</div></article>{% else %}<p class="muted">No interviews scheduled yet.</p>{% endfor %}
+</section></div>
+{% endblock %}

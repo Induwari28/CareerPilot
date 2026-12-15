@@ -1,0 +1,18 @@
+{# AI assistance: ChatGPT helped scaffold this form. #}
+{% extends 'layout.html' %}
+{% from 'macros.html' import csrf %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<section class="auth-layout">
+    <div class="auth-intro"><p class="eyebrow">WELCOME BACK</p><h1>Your next opportunity awaits.</h1><p>See where your applications stand, stay prepared and never lose track of an important interview.</p></div>
+    <div class="panel auth-card"><h2>Sign in</h2><p class="muted">Return to your personal workspace.</p>
+        <form method="post" class="form-stack">
+            {{ csrf() }}
+            <label>Email address<input type="email" name="email" value="{{ email }}" autocomplete="email" required></label>
+            <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+            <button type="submit" class="btn btn-primary">Sign in</button>
+        </form>
+        <p class="muted form-foot">New to CareerPilot? <a href="{{ url_for('register') }}">Create account</a></p>
+    </div>
+</section>
+{% endblock %}

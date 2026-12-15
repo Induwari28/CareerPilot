@@ -1,0 +1,20 @@
+{# AI assistance: ChatGPT helped scaffold this form. #}
+{% extends 'layout.html' %}
+{% from 'macros.html' import csrf %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<section class="auth-layout">
+    <div class="auth-intro"><p class="eyebrow">THE NEXT STEP STARTS HERE</p><h1>Make your career journey count.</h1><p>Keep opportunities, interview dates and preparation tasks together in one organized workspace.</p></div>
+    <div class="panel auth-card"><h2>Create your account</h2><p class="muted">Start tracking your internships.</p>
+        <form method="post" class="form-stack">
+            {{ csrf() }}
+            <label>Full name<input name="name" value="{{ name }}" autocomplete="name" maxlength="100" required></label>
+            <label>Email address<input type="email" name="email" value="{{ email }}" autocomplete="email" maxlength="254" required></label>
+            <label>Password<input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="128" required><small>At least 8 characters.</small></label>
+            <label>Confirm password<input type="password" name="confirmation" autocomplete="new-password" minlength="8" maxlength="128" required></label>
+            <button class="btn btn-primary" type="submit">Create account</button>
+        </form>
+        <p class="muted form-foot">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+    </div>
+</section>
+{% endblock %}

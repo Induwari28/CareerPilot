@@ -1,0 +1,8 @@
+{# AI assistance: ChatGPT helped scaffold these reusable template components. #}
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+{% macro status_badge(status) %}<span class="status status-{{ status|lower|replace(' ', '-') }}">{{ status }}</span>{% endmacro %}
+{% macro delete_button(endpoint, label='Delete', message='Remove this record?') %}
+<form action="{{ endpoint }}" method="post" class="inline-form" data-confirm="{{ message }}">
+    {{ csrf() }}<button class="btn btn-danger btn-small" type="submit">{{ label }}</button>
+</form>
+{% endmacro %}
